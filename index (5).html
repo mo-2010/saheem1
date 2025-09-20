@@ -1,0 +1,144 @@
+uop
+dfw
+wd/sjuo
+sjuo
+sjuo
+adf<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مرحبا — سهم كامل أبو غليون</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      direction: rtl;
+    }
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: auto;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    h1 { font-size: 24px; margin-bottom: 10px; }
+    p { color: #ccc; margin-bottom: 20px; }
+    .services, .vulns { text-align: right; margin-top: 20px; }
+    .services h2, .vulns h2 { font-size: 18px; margin-bottom: 10px; }
+    .service, .vuln { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 10px; margin: 6px 0; }
+    .social a { color: #7fe8ff; font-weight: bold; text-decoration: none; }
+    .lang { margin-top: 20px; }
+    footer { margin-top: 30px; font-size: 14px; color: #aaa; }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <div class="content">
+    <h1 id="title">مرحبا، أنا المبرمج سهم كامل أبو غليون</h1>
+    <p id="subtitle">مطور ومصمم مواقع · مكتشف ثغرات عالمية (وصفي)</p>
+    
+    <div class="services">
+      <h2 id="servicesTitle">الخدمات</h2>
+      <div class="service" id="svc1">تطوير واجهات أمامية (HTML, CSS, JS)</div>
+      <div class="service" id="svc2">تصميم تجربة مستخدم UX/UI</div>
+      <div class="service" id="svc3">أبحاث أمنية وتدقيق</div>
+    </div>
+    
+    <div class="vulns">
+      <h2 id="vulnTitle">أمثلة خبرة بالثغرات</h2>
+      <div class="vuln" id="v1">CSP: سياسات غير صارمة قد تسمح بتحميل موارد غير مرغوبة</div>
+      <div class="vuln" id="v2">AUTH: مشاكل منطقية قد تمنح صلاحيات خاطئة</div>
+      <div class="vuln" id="v3">INFO: تسريب معلومات حساسة عبر رسائل الخطأ</div>
+    </div>
+    
+    <div class="social">
+      <p>تواصل معي عبر <a href="https://instagram.com/s_b._52" target="_blank">@s_b._52</a></p>
+    </div>
+    
+    <div class="lang">
+      <button onclick="setLang('ar')">العربية</button>
+      <button onclick="setLang('en')">English</button>
+    </div>
+    
+    <footer id="footer">© جميع الحقوق محفوظة — سهم كامل أبو غليون</footer>
+  </div>
+  
+  <script>
+    // نجوم متحركة
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+    let w, h, stars = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      stars = Array.from({length: 150}, () => ({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        r: Math.random()*2 + 0.5,
+        d: Math.random()*0.5
+      }));
+    }
+    function draw() {
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = "#fff";
+      stars.forEach(s => {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, 2*Math.PI);
+        ctx.fill();
+        s.y += s.d;
+        if(s.y > h) s.y = 0;
+      });
+      requestAnimationFrame(draw);
+    }
+    window.onresize = resize;
+    resize();
+    draw();
+    
+    // تغيير اللغة
+    const strings = {
+      ar: {
+        title: "مرحبا، أنا المبرمج سهم كامل أبو غليون",
+        subtitle: "مطور ومصمم مواقع · مكتشف ثغرات عالمية (وصفي)",
+        servicesTitle: "الخدمات",
+        svc1: "تطوير واجهات أمامية (HTML, CSS, JS)",
+        svc2: "تصميم تجربة مستخدم UX/UI",
+        svc3: "أبحاث أمنية وتدقيق",
+        vulnTitle: "أمثلة خبرة بالثغرات",
+        v1: "CSP: سياسات غير صارمة قد تسمح بتحميل موارد غير مرغوبة",
+        v2: "AUTH: مشاكل منطقية قد تمنح صلاحيات خاطئة",
+        v3: "INFO: تسريب معلومات حساسة عبر رسائل الخطأ",
+        footer: "© جميع الحقوق محفوظة — سهم كامل أبو غليون"
+      },
+      en: {
+        title: "Hello, I am developer Sahm Kamel Abu Ghlayon",
+        subtitle: "Web developer · UI designer · Security researcher",
+        servicesTitle: "Services",
+        svc1: "Front-end development (HTML, CSS, JS)",
+        svc2: "UX/UI design",
+        svc3: "Security research & auditing",
+        vulnTitle: "Vulnerability Experience Examples",
+        v1: "CSP: Weak policies may allow unwanted resource loads",
+        v2: "AUTH: Logic flaws may grant incorrect permissions",
+        v3: "INFO: Sensitive info leaks via error messages",
+        footer: "© All rights reserved — Sahm Kamel Abu Ghlayon"
+      }
+    };
+    function setLang(l) {
+      const s = strings[l];
+      for (let key in s) document.getElementById(key).textContent = s[key];
+      document.body.dir = (l === "ar" ? "rtl" : "ltr");
+    }
+  </script>
+</body>
+</html>
